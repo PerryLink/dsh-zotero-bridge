@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Zotero Bridge",
+    "description": "Read-only Zotero bridge for DeepSeek Harness: query a running Zotero through the Local API or a copied sqlite library, and turn selected items into REP records — it never writes to Zotero."
+  }
+}

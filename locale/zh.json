@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Zotero 桥",
+    "description": "只读 Zotero 桥：通过 Local API 或 sqlite 库副本检索 Zotero 条目，把选中条目转成 REP 记录；从不写 Zotero。"
+  }
+}
