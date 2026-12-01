@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-zotero-bridge-hero-en-dark.webp">
-  <img src="docs/assets/dsh-zotero-bridge-hero-en-light.webp" width="100%" alt="dsh-zotero-bridge: o item de fixture ABCD1234 (2020, “A study of things”) lido em somente leitura pela Local API — título, autores Doe, Jane · Consortium e o DOI 10.1000/xyz destacado; abaixo os três modos (local-api, cópia temporária do sqlite, unavailable com passos) e o que o zotero_to_rep persiste, e uma faixa que diz apenas GET e SELECT">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-zotero-bridge/main/docs/assets/dsh-zotero-bridge-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-zotero-bridge/main/docs/assets/dsh-zotero-bridge-hero-en-light.webp" width="100%" alt="dsh-zotero-bridge: o item de fixture ABCD1234 (2020, “A study of things”) lido em somente leitura pela Local API — título, autores Doe, Jane · Consortium e o DOI 10.1000/xyz destacado; abaixo os três modos (local-api, cópia temporária do sqlite, unavailable com passos) e o que o zotero_to_rep persiste, e uma faixa que diz apenas GET e SELECT">
 </picture>
 
 # dsh-zotero-bridge
@@ -30,8 +30,8 @@ Compatibilidade de host: DeepSeek Harness `dsh-v0.2.2-rc.4` (verificado em 2026-
 Sua biblioteca do Zotero é a única cópia de anos de trabalho. Uma única escrita errada pode corromper o `zotero.sqlite` ou dessincronizar o cliente de desktop. Por isso este plugin **não tem nenhum caminho de escrita**: ele só faz `GET` na Local API e `SELECT` em uma cópia temporária do banco de dados.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-zotero-bridge-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-zotero-bridge-flow-v5-light.svg" width="100%" alt="dsh-zotero-bridge estrutura: sonda a Local API em 127.0.0.1:23119, depois uma cópia temporária do zotero.sqlite e, se nenhum existir, unavailable com passos concretos; lê com GET /api/users/0/items ou SELECT FROM items, normaliza em um ZoteroItem e registra um item de evidência REP ou items/<key>.json sem baixar anexos; os rótulos do diagrama são os nomes reais de ferramentas, endpoints e campos">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-zotero-bridge/main/docs/assets/dsh-zotero-bridge-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-zotero-bridge/main/docs/assets/dsh-zotero-bridge-flow-v5-light.svg" width="100%" alt="dsh-zotero-bridge estrutura: sonda a Local API em 127.0.0.1:23119, depois uma cópia temporária do zotero.sqlite e, se nenhum existir, unavailable com passos concretos; lê com GET /api/users/0/items ou SELECT FROM items, normaliza em um ZoteroItem e registra um item de evidência REP ou items/<key>.json sem baixar anexos; os rótulos do diagrama são os nomes reais de ferramentas, endpoints e campos">
 </picture>
 
 *Estrutura: sondar → ler → registrar; um `ZoteroItem` normalizado e sua persistência (`rep` / `file` / `none`) são as duas saídas, e não existe um terceiro caminho pelo qual a biblioteca seja escrita. Os rótulos de token dentro do diagrama são os nomes reais de ferramentas, endpoints e campos, então a mesma imagem serve para os cinco idiomas.*
@@ -101,7 +101,7 @@ Se ele informar `unavailable`, inicie o Zotero e ative a Local API, ou defina `d
 
 ## Desenvolvimento
 
-![dsh-zotero-bridge portas de qualidade: uma execução real de pnpm run check:lockfile, pnpm test e pnpm verify:package — 5 arquivos de teste e 16 testes contra uma Local API com respostas scriptadas e uma cópia temporária do sqlite, superfície do pacote em somente leitura e zero dependências em tempo de execução](docs/assets/dsh-zotero-bridge-demo.gif)
+![dsh-zotero-bridge portas de qualidade: uma execução real de pnpm run check:lockfile, pnpm test e pnpm verify:package — 5 arquivos de teste e 16 testes contra uma Local API com respostas scriptadas e uma cópia temporária do sqlite, superfície do pacote em somente leitura e zero dependências em tempo de execução](https://raw.githubusercontent.com/PerryLink/dsh-zotero-bridge/main/docs/assets/dsh-zotero-bridge-demo.gif)
 
 *Animado: a saída real de `pnpm run check:lockfile`, `pnpm test` e `pnpm verify:package` em 2026-11-21 (5 arquivos de teste, 16 testes, fetch scriptado + uma cópia temporária do sqlite — sem Zotero, sem rede). O plugin não tem CLI, então suas portas documentadas são a execução: o lockfile mantém sua forma de dois documentos, as quatro ferramentas e o fallback sqlite são exercitados, e a superfície do pacote é verificada em somente leitura.*
 

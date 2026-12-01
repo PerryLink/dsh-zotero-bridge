@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-zotero-bridge-hero-en-dark.webp">
-  <img src="docs/assets/dsh-zotero-bridge-hero-en-light.webp" width="100%" alt="dsh-zotero-bridge: फ़िक्स्चर आइटम ABCD1234 (2020, “A study of things”) Local API के ज़रिए केवल-पठन रूप में पढ़ा गया — शीर्षक, लेखक Doe, Jane · Consortium और हाइलाइट किया गया DOI 10.1000/xyz; नीचे तीन मोड (local-api, sqlite की अस्थायी प्रति, unavailable और कदम) तथा zotero_to_rep क्या सहेजता है, और एक पट्टी जो केवल GET और SELECT कहती है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-zotero-bridge/main/docs/assets/dsh-zotero-bridge-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-zotero-bridge/main/docs/assets/dsh-zotero-bridge-hero-en-light.webp" width="100%" alt="dsh-zotero-bridge: फ़िक्स्चर आइटम ABCD1234 (2020, “A study of things”) Local API के ज़रिए केवल-पठन रूप में पढ़ा गया — शीर्षक, लेखक Doe, Jane · Consortium और हाइलाइट किया गया DOI 10.1000/xyz; नीचे तीन मोड (local-api, sqlite की अस्थायी प्रति, unavailable और कदम) तथा zotero_to_rep क्या सहेजता है, और एक पट्टी जो केवल GET और SELECT कहती है">
 </picture>
 
 # dsh-zotero-bridge
@@ -30,8 +30,8 @@
 आपकी Zotero लाइब्रेरी सालों के काम की एकमात्र प्रति है। एक ग़लत राइट `zotero.sqlite` को ख़राब कर सकता है या डेस्कटॉप क्लाइंट को बेमेल कर सकता है। इसलिए इस प्लगइन में **लिखने का कोई रास्ता नहीं है**: यह केवल Local API पर `GET` और डेटाबेस की एक अस्थायी प्रति पर `SELECT` करता है।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-zotero-bridge-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-zotero-bridge-flow-v5-light.svg" width="100%" alt="dsh-zotero-bridge संरचना: 127.0.0.1:23119 पर Local API जाँचता है, फिर zotero.sqlite की अस्थायी प्रति, और अगर दोनों न हों तो ठोस कदमों के साथ unavailable; GET /api/users/0/items या SELECT FROM items से पढ़ता है, ZoteroItem में सामान्यीकृत करता है, और अटैचमेंट डाउनलोड किए बिना एक REP एविडेंस आइटम या items/<key>.json दर्ज करता है; आरेख के लेबल असली टूल, एंडपॉइंट और फ़ील्ड नाम हैं">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-zotero-bridge/main/docs/assets/dsh-zotero-bridge-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-zotero-bridge/main/docs/assets/dsh-zotero-bridge-flow-v5-light.svg" width="100%" alt="dsh-zotero-bridge संरचना: 127.0.0.1:23119 पर Local API जाँचता है, फिर zotero.sqlite की अस्थायी प्रति, और अगर दोनों न हों तो ठोस कदमों के साथ unavailable; GET /api/users/0/items या SELECT FROM items से पढ़ता है, ZoteroItem में सामान्यीकृत करता है, और अटैचमेंट डाउनलोड किए बिना एक REP एविडेंस आइटम या items/<key>.json दर्ज करता है; आरेख के लेबल असली टूल, एंडपॉइंट और फ़ील्ड नाम हैं">
 </picture>
 
 *संरचना: जाँच → पढ़ना → दर्ज करना; सामान्यीकृत `ZoteroItem` और उसकी स्थायीता (`rep` / `file` / `none`) दो आउटपुट हैं, और कोई तीसरा रास्ता नहीं है जिससे लाइब्रेरी में लिखा जाए। आरेख के अंदर के टोकन लेबल असली टूल, एंडपॉइंट और फ़ील्ड नाम हैं, इसलिए एक ही चित्र पाँचों भाषाओं के लिए काम करता है।*
@@ -101,7 +101,7 @@ Run zotero_status.
 
 ## डेवलपमेंट
 
-![dsh-zotero-bridge गेट: pnpm run check:lockfile, pnpm test और pnpm verify:package का असली रन — स्क्रिप्टेड Local API और sqlite की अस्थायी प्रति पर 5 टेस्ट फ़ाइलें और 16 टेस्ट, पैकेज सतह केवल-पठन और रनटाइम निर्भरताएँ शून्य](docs/assets/dsh-zotero-bridge-demo.gif)
+![dsh-zotero-bridge गेट: pnpm run check:lockfile, pnpm test और pnpm verify:package का असली रन — स्क्रिप्टेड Local API और sqlite की अस्थायी प्रति पर 5 टेस्ट फ़ाइलें और 16 टेस्ट, पैकेज सतह केवल-पठन और रनटाइम निर्भरताएँ शून्य](https://raw.githubusercontent.com/PerryLink/dsh-zotero-bridge/main/docs/assets/dsh-zotero-bridge-demo.gif)
 
 *एनिमेटेड: 2026-11-21 को `pnpm run check:lockfile`, `pnpm test` और `pnpm verify:package` का असली आउटपुट (5 टेस्ट फ़ाइलें, 16 टेस्ट, स्क्रिप्टेड fetch + sqlite की अस्थायी प्रति — Zotero की ज़रूरत नहीं, नेटवर्क नहीं)। प्लगइन में CLI नहीं है, इसलिए उसके दस्तावेज़ी गेट ही वह रन हैं: lockfile अपना दो-दस्तावेज़ रूप बनाए रखता है, चारों टूल और sqlite फ़ॉलबैक अभ्यास में आते हैं, और पैकेज सतह केवल-पठन सत्यापित होती है।*
 

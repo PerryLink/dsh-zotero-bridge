@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-zotero-bridge-hero-en-dark.webp">
-  <img src="docs/assets/dsh-zotero-bridge-hero-en-light.webp" width="100%" alt="dsh-zotero-bridge: the Zotero fixture item ABCD1234 (2020, “A study of things”) read read-only through the Local API — title, creators Doe, Jane · Consortium and the highlighted DOI 10.1000/xyz; below the three modes (local-api, temporary sqlite copy, unavailable with steps) and what zotero_to_rep persists, and a strip stating GET and SELECT only">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-zotero-bridge/main/docs/assets/dsh-zotero-bridge-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-zotero-bridge/main/docs/assets/dsh-zotero-bridge-hero-en-light.webp" width="100%" alt="dsh-zotero-bridge: the Zotero fixture item ABCD1234 (2020, “A study of things”) read read-only through the Local API — title, creators Doe, Jane · Consortium and the highlighted DOI 10.1000/xyz; below the three modes (local-api, temporary sqlite copy, unavailable with steps) and what zotero_to_rep persists, and a strip stating GET and SELECT only">
 </picture>
 
 # dsh-zotero-bridge
@@ -33,8 +33,8 @@ therefore has **no write path at all**: it only performs `GET` against the
 Local API and `SELECT` against a temporary copy of the database.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-zotero-bridge-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-zotero-bridge-flow-v5-light.svg" width="100%" alt="dsh-zotero-bridge structure: probe the Local API on 127.0.0.1:23119, then a temporary copy of zotero.sqlite, then unavailable with concrete steps; read with GET /api/users/0/items or SELECT FROM items, normalize into a ZoteroItem, and register one REP evidence item or items/<key>.json without downloading attachments; the labels inside the diagram are the real tool, endpoint and field names">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-zotero-bridge/main/docs/assets/dsh-zotero-bridge-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-zotero-bridge/main/docs/assets/dsh-zotero-bridge-flow-v5-light.svg" width="100%" alt="dsh-zotero-bridge structure: probe the Local API on 127.0.0.1:23119, then a temporary copy of zotero.sqlite, then unavailable with concrete steps; read with GET /api/users/0/items or SELECT FROM items, normalize into a ZoteroItem, and register one REP evidence item or items/<key>.json without downloading attachments; the labels inside the diagram are the real tool, endpoint and field names">
 </picture>
 
 *Structure: probe → read → register; a normalized `ZoteroItem` and its persistence (`rep` / `file` / `none`) are the two outputs, and there is no third path in which the library gets written. The token labels inside the diagram are the real tool, endpoint and field names, so the same picture serves all five languages.*
@@ -107,7 +107,7 @@ If it reports `unavailable`, start Zotero and enable the Local API, or set
 
 ## Development
 
-![dsh-zotero-bridge gates: a real run of pnpm run check:lockfile, pnpm test and pnpm verify:package — 5 test files and 16 tests against a scripted Local API and a temporary sqlite copy, read-only package surface, zero runtime dependencies](docs/assets/dsh-zotero-bridge-demo.gif)
+![dsh-zotero-bridge gates: a real run of pnpm run check:lockfile, pnpm test and pnpm verify:package — 5 test files and 16 tests against a scripted Local API and a temporary sqlite copy, read-only package surface, zero runtime dependencies](https://raw.githubusercontent.com/PerryLink/dsh-zotero-bridge/main/docs/assets/dsh-zotero-bridge-demo.gif)
 
 *Animated: the real `pnpm run check:lockfile`, `pnpm test` and `pnpm verify:package` output on 2026-11-21 (5 test files, 16 tests, scripted fetch + a temporary sqlite copy — no Zotero, no network). The plugin has no CLI, so its documented gates are the run: the lockfile keeps its two-document form, the four tools and the sqlite fallback are exercised, and the package surface is verified read-only.*
 
