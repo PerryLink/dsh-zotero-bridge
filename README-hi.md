@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-zotero-bridge/main/docs/assets/dsh-zotero-bridge-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-zotero-bridge/main/docs/assets/dsh-zotero-bridge-hero-en-light.webp" width="100%" alt="dsh-zotero-bridge: फ़िक्स्चर आइटम ABCD1234 (2020, “A study of things”) Local API के ज़रिए केवल-पठन रूप में पढ़ा गया — शीर्षक, लेखक Doe, Jane · Consortium और हाइलाइट किया गया DOI 10.1000/xyz; नीचे तीन मोड (local-api, sqlite की अस्थायी प्रति, unavailable और कदम) तथा zotero_to_rep क्या सहेजता है, और एक पट्टी जो केवल GET और SELECT कहती है">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-zotero-bridge/main/docs/assets/dsh-zotero-bridge-tool-card-2026-12-13.png" width="100%" alt="dsh-zotero-bridge का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में zotero_item कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और आइटम पठन (zotero_item (local-api): A study of things [ABCD1234], लेखक Doe, Jane; Consortium, attachments: 1; उसी टर्न में वास्तविक zotero_status / zotero_search / zotero_to_rep भी, सभी केवल-पढ़ने)">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>zotero_item</code> टूल-परिणाम का Web UI रेंडर — इनपुट में Zotero आइटम key और आउटपुट में टूल द्वारा वास्तविक रूप से पढ़ा गया आइटम (A study of things [ABCD1234], लेखक Doe, Jane; Consortium, attachments: 1); उसी टर्न में zotero_status / zotero_search / zotero_to_rep भी, सभी केवल-पढ़ने। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-zotero-bridge
+
+वर्तमान संस्करण `0.1.10`।
 
 **अपनी स्थानीय Zotero लाइब्रेरी पढ़ें — और आइटम को एविडेंस के रूप में दर्ज करें। उसमें कभी न लिखें।**
 
@@ -24,6 +25,8 @@
 </div>
 
 ---
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-zotero-bridge-tool-card-2026-12-13.png`: रिपॉज़िटरी के वास्तविक इनपुट (शामिल टेस्ट fixtures / दस्तावेज़) पर टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md); इस बैच के spec / fixture / facts / एसेर्शन `00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-u/` में संग्रहीत हैं)। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 ## यह केवल-पठन क्यों है
 

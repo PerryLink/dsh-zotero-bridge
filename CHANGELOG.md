@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.10] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-zotero-bridge-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool results are this plugin's genuine `zotero_status` / `zotero_search` / `zotero_item` / `zotero_to_rep` output against its test-fixture Local API (item ABCD1234 "A study of things", creators Doe, Jane; Consortium, attachments: 1). `capture.json` (new) and `screenshots.json` record the capture as `real: true` together with the session fixture, generation command, selectors, assertions and sha256. README version lines synced to 0.1.10. Generated banner/flow/demo images stay in docs/assets. No code/API change.
+
 ## [Unreleased]
 
 ## [0.1.9] - 2026-12-13

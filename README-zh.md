@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-zotero-bridge/main/docs/assets/dsh-zotero-bridge-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-zotero-bridge/main/docs/assets/dsh-zotero-bridge-hero-zh-light.webp" width="100%" alt="dsh-zotero-bridge 配图：fixture 条目 ABCD1234（2020 年，A study of things）经 Local API 只读读出 —— 标题、作者 Doe, Jane · Consortium 与高亮的 DOI 10.1000/xyz；下方是三种模式（local-api、sqlite 临时副本、unavailable 带步骤）与 zotero_to_rep 落地方式，底部写着只发 GET 与 SELECT">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-zotero-bridge/main/docs/assets/dsh-zotero-bridge-tool-card-2026-12-13.png" width="100%" alt="dsh-zotero-bridge 真实工具结果卡片：DeepSeek Harness Web UI 中 zotero_item 工具调用展开后的输入参数与工具真实返回的条目读取结果（zotero_item (local-api): A study of things [ABCD1234]，作者 Doe, Jane; Consortium，attachments: 1；同一轮还真实执行了 zotero_status / zotero_search / zotero_to_rep，全程只读）">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>zotero_item</code> 工具结果的真实渲染——输入是 Zotero 条目 key，输出是工具真实读取的条目（A study of things [ABCD1234]、作者 Doe, Jane; Consortium、attachments: 1），同一轮还执行了 zotero_status / zotero_search / zotero_to_rep，全程只读。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-zotero-bridge
+
+当前版本 `0.1.10`。
 
 **读取本地 Zotero 文献库，并把条目登记为证据 —— 但绝不写回。**
 
@@ -24,6 +25,8 @@
 </div>
 
 ---
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-zotero-bridge-tool-card-2026-12-13.png`：工具在仓内真实输入（自带 test fixtures / 文档）上的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)，本批 spec / fixture / facts / 断言归档在 `00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-u/`）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 ## 为什么只读
 

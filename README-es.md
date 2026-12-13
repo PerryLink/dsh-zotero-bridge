@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-zotero-bridge/main/docs/assets/dsh-zotero-bridge-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-zotero-bridge/main/docs/assets/dsh-zotero-bridge-hero-en-light.webp" width="100%" alt="dsh-zotero-bridge: el elemento de fixture ABCD1234 (2020, «A study of things») leído en solo lectura a través de la Local API — título, autores Doe, Jane · Consortium y el DOI 10.1000/xyz resaltado; debajo los tres modos (local-api, copia temporal de sqlite, unavailable con pasos) y lo que persiste zotero_to_rep, y una franja que dice solo GET y SELECT">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-zotero-bridge/main/docs/assets/dsh-zotero-bridge-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de dsh-zotero-bridge: la llamada zotero_item expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y el lectura del ítem (zotero_item (local-api): A study of things [ABCD1234], autores Doe, Jane; Consortium, attachments: 1; el mismo turno también ejecuta zotero_status / zotero_search / zotero_to_rep reales, todo de solo lectura)">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): representación de la interfaz web del resultado de <code>zotero_item</code> — la clave del ítem de Zotero como entrada y el ítem leído realmente por la herramienta (A study of things [ABCD1234], autores Doe, Jane; Consortium, attachments: 1); el mismo turno también ejecuta zotero_status / zotero_search / zotero_to_rep, todo de solo lectura. La sesión es un fixture construido a partir de las salidas reales, no un mockup.</sub>
 
 # dsh-zotero-bridge
+
+Versión actual `0.1.10`.
 
 **Lee una biblioteca local de Zotero — y registra el elemento como evidencia. Sin escribir nunca en ella.**
 
@@ -24,6 +25,8 @@ Compatibilidad de host: DeepSeek Harness `dsh-v0.2.2-rc.4` (verificado el 2026-1
 </div>
 
 ---
+
+El hero del README es ahora una **captura real de la tarjeta de resultado de la herramienta**, `docs/assets/dsh-zotero-bridge-tool-card-2026-12-13.png`: la salida real de la herramienta sobre la entrada real del repositorio (fixtures de test / documentos incluidos) se convirtió con `make-session.mjs` en una sesión fixture v4 validada por el host, la renderizó la interfaz web de DSH v0.3.0-rc.1 en un `DSH_HOME` aislado y se capturó con Playwright (2026-12-13; tubería de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md); los spec / fixtures / facts / aserciones de este lote están archivados en `00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-u/`). Los banners hero antiguos generados, el diagrama de flujo y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos.
 
 ## Por qué solo lectura
 

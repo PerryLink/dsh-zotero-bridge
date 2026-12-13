@@ -1,0 +1,67 @@
+{
+  "schema": "dsh-capture/v1",
+  "repository": "dsh-zotero-bridge",
+  "storyboard": [
+    "$ pnpm test",
+    "zotero_status",
+    "zotero_search",
+    "zotero_item",
+    "zotero_to_rep",
+    "$ pnpm run check"
+  ],
+  "commands": [
+    "pnpm test",
+    "zotero_status",
+    "zotero_search",
+    "zotero_item",
+    "zotero_to_rep",
+    "pnpm run check"
+  ],
+  "renderer": "scripts/gen-readme-assets.py",
+  "size": {
+    "hero": "1280x720",
+    "gif": "960x540",
+    "gifSeconds": 4
+  },
+  "illustrative": true,
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero image is now a REAL tool-result-card screenshot captured by the toolview pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from the tool's real output, rendered by the live DSH v0.3.0-rc.1 Web UI and captured with Playwright; batch-U evidence is archived under 00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-u/.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-zotero-bridge-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T13:56:04.779Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-zotero-bridge-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-u/toolview-zotero-bridge-20261213/session.v4.jsonl",
+      "tool": "zotero_item",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-u/spec-dsh-zotero-bridge.json",
+      "session_builder": "make-session.mjs (validate via shipped v4 reader restoreReleasedV4Artifact, then write session.v4.jsonl under an isolated DSH_HOME)",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-u/scripts/capture-real.mjs <token-url-file> toolview-zotero-bridge-20261213 zotero_item docs/assets/dsh-zotero-bridge-tool-card-2026-12-13.png capture-facts.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "selectors": {
+        "tool_card": "[data-tool=\"zotero_item\"]",
+        "card_state_ok": "[data-tool=\"zotero_item\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity=\"tools\"]",
+        "expand_card": "[data-tool=\"zotero_item\"] [data-disclosure-row]"
+      },
+      "assertions": [
+        "the fixture session declares 4 real tool calls (zotero_status → zotero_search → zotero_item → zotero_to_rep); the capture expands the single [data-tool=\"zotero_item\"] card",
+        "card data-state == \"ok\"",
+        "card innerText contains \"zotero_item\" and the real key argument \"ABCD1234\"",
+        "output section is the tool's real render() text: \"zotero_item (local-api): A study of things [ABCD1234]\", \"Doe, Jane; Consortium\", \"attachments: 1\"",
+        "the same fixture session carries the real zotero_status / zotero_search / zotero_to_rep outputs (local-api mode, file persistence path)",
+        "zero page errors; viewport 1440x900; PNG ≤ 400 KB"
+      ],
+      "image_sha256": "a1c755e20f3693966629741678ca2d0e186dc2fd28c4121edaf1d889d4e4cb1d",
+      "image_bytes": 105476,
+      "alt": "dsh-zotero-bridge real tool-result card: the zotero_item call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real item read (zotero_item (local-api): A study of things [ABCD1234], creators Doe, Jane; Consortium, attachments: 1; the same turn also runs real zotero_status / zotero_search / zotero_to_rep calls, all read-only)",
+      "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the zotero_item tool result from a fixture session built with the plugin's real outputs on its test fixture Local API (item ABCD1234, \"A study of things\", DOI 10.1000/xyz) — status reports local-api/read-only, search finds the item, item reads title/creators/attachments and zotero_to_rep records it as evidence. Not a mockup."
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-zotero-bridge-tool-card-2026-12-13.png"
+}
