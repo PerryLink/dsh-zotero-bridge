@@ -122,12 +122,6 @@ sqlite टेस्ट अस्थायी डायरेक्टरी म�
 
 Apache-2.0। देखें [LICENSE](LICENSE)।
 
-## संगतता
-
-- DeepSeek Harness: `dsh-v0.2.2-rc.4` (2026-12-13 को सत्यापित)
-- Node और रनटाइम आवश्यकताएँ: `package.json#engines` देखें; होस्ट अनुबंध `docs/compatibility.md` में
-
-
 ## परिवार और आभार
 
 <details>
