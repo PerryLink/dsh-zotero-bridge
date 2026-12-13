@@ -101,7 +101,7 @@ Run zotero_status.
 
 ## डेवलपमेंट
 
-![dsh-zotero-bridge गेट: pnpm run check:lockfile, pnpm test और pnpm verify:package का असली रन — स्क्रिप्टेड Local API और sqlite की अस्थायी प्रति पर 5 टेस्ट फ़ाइलें और 16 टेस्ट, पैकेज सतह केवल-पठन और रनटाइम निर्भरताएँ शून्य](https://raw.githubusercontent.com/PerryLink/dsh-zotero-bridge/main/docs/assets/dsh-zotero-bridge-demo.gif)
+![dsh-zotero-bridge गेट: pnpm run check:lockfile, pnpm test और pnpm verify:package का इलस्ट्रेटिव मॉकअप — स्क्रिप्टेड Local API और sqlite की अस्थायी प्रति पर 5 टेस्ट फ़ाइलें और 16 टेस्ट, पैकेज सतह केवल-पठन और रनटाइम निर्भरताएँ शून्य](https://raw.githubusercontent.com/PerryLink/dsh-zotero-bridge/main/docs/assets/dsh-zotero-bridge-demo.gif)
 
 *एनिमेटेड: 2026-11-21 को `pnpm run check:lockfile`, `pnpm test` और `pnpm verify:package` का असली आउटपुट (5 टेस्ट फ़ाइलें, 16 टेस्ट, स्क्रिप्टेड fetch + sqlite की अस्थायी प्रति — Zotero की ज़रूरत नहीं, नेटवर्क नहीं)। प्लगइन में CLI नहीं है, इसलिए उसके दस्तावेज़ी गेट ही वह रन हैं: lockfile अपना दो-दस्तावेज़ रूप बनाए रखता है, चारों टूल और sqlite फ़ॉलबैक अभ्यास में आते हैं, और पैकेज सतह केवल-पठन सत्यापित होती है।*
 

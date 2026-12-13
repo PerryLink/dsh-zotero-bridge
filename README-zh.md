@@ -103,6 +103,8 @@ Run zotero_status.
 
 ![dsh-zotero-bridge 门禁：pnpm run check:lockfile、pnpm test、pnpm verify:package 的真实运行 —— 5 个测试文件 16 个测试跑在脚本化 Local API 与 sqlite 临时副本上，发布包的对外表面只读、零运行时依赖](https://raw.githubusercontent.com/PerryLink/dsh-zotero-bridge/main/docs/assets/dsh-zotero-bridge-demo.gif)
 
+*示意渲染（Illustrative mockup）：由真实命令输出渲染的示意帧，不是真实截图。*
+
 *动图是 2026-11-21 真实运行的 `pnpm run check:lockfile`、`pnpm test`、`pnpm verify:package` 输出（5 个测试文件、16 个测试，脚本化 fetch + sqlite 临时副本 —— 不需要 Zotero，不联网）。插件没有 CLI，它文档里写的门禁就是那次运行：锁文件保持两段形式、四个工具与 sqlite 兜底都被覆盖、发布包的对外表面被验成只读。*
 
 ```sh

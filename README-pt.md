@@ -101,7 +101,7 @@ Se ele informar `unavailable`, inicie o Zotero e ative a Local API, ou defina `d
 
 ## Desenvolvimento
 
-![dsh-zotero-bridge portas de qualidade: uma execução real de pnpm run check:lockfile, pnpm test e pnpm verify:package — 5 arquivos de teste e 16 testes contra uma Local API com respostas scriptadas e uma cópia temporária do sqlite, superfície do pacote em somente leitura e zero dependências em tempo de execução](https://raw.githubusercontent.com/PerryLink/dsh-zotero-bridge/main/docs/assets/dsh-zotero-bridge-demo.gif)
+![dsh-zotero-bridge portas de qualidade: uma mockup ilustrativo (saída real renderizada) de pnpm run check:lockfile, pnpm test e pnpm verify:package — 5 arquivos de teste e 16 testes contra uma Local API com respostas scriptadas e uma cópia temporária do sqlite, superfície do pacote em somente leitura e zero dependências em tempo de execução](https://raw.githubusercontent.com/PerryLink/dsh-zotero-bridge/main/docs/assets/dsh-zotero-bridge-demo.gif)
 
 *Animado: a saída real de `pnpm run check:lockfile`, `pnpm test` e `pnpm verify:package` em 2026-11-21 (5 arquivos de teste, 16 testes, fetch scriptado + uma cópia temporária do sqlite — sem Zotero, sem rede). O plugin não tem CLI, então suas portas documentadas são a execução: o lockfile mantém sua forma de dois documentos, as quatro ferramentas e o fallback sqlite são exercitados, e a superfície do pacote é verificada em somente leitura.*
 
