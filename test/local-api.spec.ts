@@ -54,4 +54,16 @@ describe('LocalApiClient', () => {
     const api = client([{ match: '/api/users/0/items/NOPE', body: {}, status: 404 }])
     await expect(api.item('NOPE')).rejects.toBeInstanceOf(ZoteroError)
   })
+
+  it('keeps the timeout active while reading the response body', async () => {
+    const fetchImpl = (async (_input: string, init?: RequestInit) => ({
+      status: 200,
+      ok: true,
+      json: () => new Promise((_resolve, reject) => {
+        init?.signal?.addEventListener('abort', () => reject(new Error('aborted')), { once: true })
+      }),
+    })) as unknown as typeof fetch
+    const api = new LocalApiClient({ baseUrl: 'http://127.0.0.1:23119', timeoutMs: 20, fetchImpl })
+    await expect(api.status()).rejects.toMatchObject({ code: 'unreachable' })
+  })
 })

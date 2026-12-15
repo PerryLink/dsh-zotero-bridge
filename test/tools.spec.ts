@@ -110,6 +110,7 @@ describe('tools', () => {
       },
       async addEvidence(input) {
         expect(input.snapshotIds).toEqual(['snap-1'])
+        expect(input.anchors.length).toBeGreaterThan(0)
         return { evidence: { evidenceId: 'ev-1' } as never }
       },
     }

@@ -9,7 +9,7 @@
  */
 
 import { copyFile, mkdtemp, rm } from 'node:fs/promises'
-import { existsSync } from 'node:fs'
+import { existsSync, statSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import type { ZoteroAttachment, ZoteroItem } from './local-api.ts'
@@ -30,7 +30,12 @@ export function defaultDataDirs(): string[] {
 export function findDatabase(configured?: string): string | undefined {
   if (configured !== undefined) {
     if (existsSync(configured)) {
-      return configured.endsWith('.sqlite') ? configured : path.join(configured, 'zotero.sqlite')
+      const info = statSync(configured)
+      if (info.isFile()) return configured
+      if (info.isDirectory()) {
+        const candidate = path.join(configured, 'zotero.sqlite')
+        return existsSync(candidate) ? candidate : undefined
+      }
     }
     return undefined
   }
@@ -69,6 +74,13 @@ async function withCopy<T>(dbPath: string, run: (db: import('node:sqlite').Datab
   const copy = path.join(dir, 'zotero.sqlite')
   try {
     await copyFile(dbPath, copy)
+    for (const suffix of ['-wal', '-shm']) {
+      try {
+        await copyFile(`${dbPath}${suffix}`, `${copy}${suffix}`)
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
+      }
+    }
     const { DatabaseSync } = await import('node:sqlite')
     const db = new DatabaseSync(copy, { readOnly: true })
     try {
@@ -151,12 +163,16 @@ export async function readSqliteItems(
   options: { query?: string; limit: number; key?: string },
 ): Promise<ZoteroItem[]> {
   return withCopy(dbPath, db => {
-    const base = 'SELECT i.itemID AS itemID, i.key AS key, t.typeName AS typeName FROM items i LEFT JOIN itemTypes t ON t.itemTypeID = i.itemTypeID WHERE i.itemID NOT IN (SELECT itemID FROM deletedItems)'
+    const base = options.key === undefined
+      ? "SELECT i.itemID AS itemID, i.key AS key, t.typeName AS typeName FROM items i LEFT JOIN itemTypes t ON t.itemTypeID = i.itemTypeID WHERE i.itemID NOT IN (SELECT itemID FROM deletedItems) AND (t.typeName IS NULL OR t.typeName NOT IN ('attachment', 'note'))"
+      : 'SELECT i.itemID AS itemID, i.key AS key, t.typeName AS typeName FROM items i LEFT JOIN itemTypes t ON t.itemTypeID = i.itemTypeID WHERE i.itemID NOT IN (SELECT itemID FROM deletedItems)'
+    const query = options.query?.trim().toLowerCase()
     const rows = options.key === undefined
-      ? db.prepare(`${base} ORDER BY i.itemID DESC LIMIT ?`).all(Math.max(options.limit * 5, 50)) as unknown as ItemRow[]
+      ? (query === undefined || query === ''
+          ? db.prepare(`${base} ORDER BY i.itemID DESC LIMIT ?`).all(options.limit) as unknown as ItemRow[]
+          : db.prepare(`${base} ORDER BY i.itemID DESC`).all() as unknown as ItemRow[])
       : db.prepare(`${base} AND i.key = ? LIMIT 1`).all(options.key) as unknown as ItemRow[]
     let items = mapRows(db, rows)
-    const query = options.query?.trim().toLowerCase()
     if (query !== undefined && query !== '') {
       items = items.filter(item => {
         const haystack = [item.title, item.abstract, item.publicationTitle, ...item.creators].join(' ').toLowerCase()

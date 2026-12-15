@@ -158,26 +158,29 @@ export class LocalApiClient {
   private async get(path: string): Promise<unknown> {
     const controller = new AbortController()
     const timer = setTimeout(() => controller.abort(), this.timeoutMs)
-    let response: Response
     try {
-      response = await this.fetchImpl(`${this.baseUrl}${path}`, {
-        method: 'GET',
-        headers: { accept: 'application/json' },
-        redirect: 'error',
-        signal: controller.signal,
-      })
-    } catch (error) {
-      if (controller.signal.aborted) throw new ZoteroError('unreachable', `Zotero Local API timed out after ${this.timeoutMs}ms`)
-      throw new ZoteroError('unreachable', `Zotero Local API is not reachable at ${this.baseUrl}: ${error instanceof Error ? error.message : String(error)}`)
+      let response: Response
+      try {
+        response = await this.fetchImpl(`${this.baseUrl}${path}`, {
+          method: 'GET',
+          headers: { accept: 'application/json' },
+          redirect: 'error',
+          signal: controller.signal,
+        })
+      } catch (error) {
+        if (controller.signal.aborted) throw new ZoteroError('unreachable', `Zotero Local API timed out after ${this.timeoutMs}ms`)
+        throw new ZoteroError('unreachable', `Zotero Local API is not reachable at ${this.baseUrl}: ${error instanceof Error ? error.message : String(error)}`)
+      }
+      if (response.status === 404) throw new ZoteroError('not-found', `not found: ${path}`, 404)
+      if (!response.ok) throw new ZoteroError('http', `HTTP ${response.status} from ${path}`, response.status)
+      try {
+        return await response.json()
+      } catch (error) {
+        if (controller.signal.aborted) throw new ZoteroError('unreachable', `Zotero Local API timed out after ${this.timeoutMs}ms`)
+        throw new ZoteroError('invalid-response', `invalid JSON from ${path}: ${error instanceof Error ? error.message : String(error)}`)
+      }
     } finally {
       clearTimeout(timer)
-    }
-    if (response.status === 404) throw new ZoteroError('not-found', `not found: ${path}`, 404)
-    if (!response.ok) throw new ZoteroError('http', `HTTP ${response.status} from ${path}`, response.status)
-    try {
-      return await response.json()
-    } catch (error) {
-      throw new ZoteroError('invalid-response', `invalid JSON from ${path}: ${error instanceof Error ? error.message : String(error)}`)
     }
   }
 

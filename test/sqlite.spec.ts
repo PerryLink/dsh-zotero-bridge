@@ -3,7 +3,7 @@
  * @module test/sqlite.spec
  */
 
-import { mkdtemp, rm } from 'node:fs/promises'
+import { copyFile, mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
@@ -59,6 +59,12 @@ describe('sqlite fallback', () => {
     expect(findDatabase(dbPath)).toBe(dbPath)
   })
 
+  it('accepts a configured database file with a custom name', async () => {
+    const custom = path.join(dir, 'zotero-copy.db')
+    await copyFile(dbPath, custom)
+    expect(findDatabase(custom)).toBe(custom)
+  })
+
   it('reads items with creators, fields, tags, collections and attachments', async () => {
     const items = await readSqliteItems(dbPath, { query: 'study', limit: 5 })
     expect(items).toHaveLength(1)
@@ -79,5 +85,45 @@ describe('sqlite fallback', () => {
     const byKey = await readSqliteItems(dbPath, { key: 'ABCD1234', limit: 1 })
     expect(byKey).toHaveLength(1)
     expect(await readSqliteItems(dbPath, { query: 'nothing-matches', limit: 5 })).toEqual([])
+  })
+
+  it('finds an older match even after many newer items', async () => {
+    const db = new DatabaseSync(dbPath)
+    for (let index = 0; index < 60; index += 1) {
+      const id = 100 + index
+      const valueId = 100 + index
+      db.exec(`INSERT INTO items VALUES (${id}, 'NEW${String(index).padStart(5, '0')}', 1)`)
+      db.prepare('INSERT INTO itemDataValues VALUES (?, ?)').run(valueId, `Newer paper ${index}`)
+      db.prepare('INSERT INTO itemData VALUES (?, 1, ?)').run(id, valueId)
+    }
+    db.close()
+    const items = await readSqliteItems(dbPath, { query: 'study', limit: 1 })
+    expect(items).toHaveLength(1)
+    expect(items[0]?.key).toBe('ABCD1234')
+  })
+
+  it('does not return attachment or note items from text search', async () => {
+    const db = new DatabaseSync(dbPath)
+    db.exec("INSERT INTO items VALUES (300, 'ATT00003', 2)")
+    db.exec("INSERT INTO itemDataValues VALUES (300, 'A study attachment')")
+    db.exec('INSERT INTO itemData VALUES (300, 1, 300)')
+    db.close()
+    const items = await readSqliteItems(dbPath, { query: 'study', limit: 10 })
+    expect(items.map(item => item.key)).toEqual(['ABCD1234'])
+  })
+
+  it('reads rows that are still only in the WAL sidecar', async () => {
+    const db = new DatabaseSync(dbPath)
+    try {
+      db.exec('PRAGMA journal_mode=WAL')
+      db.exec("INSERT INTO items VALUES (500, 'WALROW01', 1)")
+      db.exec("INSERT INTO itemDataValues VALUES (500, 'A study in WAL')")
+      db.exec('INSERT INTO itemData VALUES (500, 1, 500)')
+      const items = await readSqliteItems(dbPath, { key: 'WALROW01', limit: 1 })
+      expect(items).toHaveLength(1)
+      expect(items[0]?.title).toBe('A study in WAL')
+    } finally {
+      db.close()
+    }
   })
 })

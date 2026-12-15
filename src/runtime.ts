@@ -162,7 +162,7 @@ export class ZoteroBridgeRuntime {
     if (this.service === undefined) {
       const directory = path.join(this.config.root, 'items')
       await mkdir(directory, { recursive: true })
-      const file = path.join(directory, `${key}.json`)
+      const file = path.join(directory, `${key.replace(/[^A-Za-z0-9_-]/gu, '_')}.json`)
       await writeFile(file, bytes, 'utf8')
       return { item, persistence: { mode: 'file', path: file }, warnings }
     }
@@ -194,7 +194,7 @@ export class ZoteroBridgeRuntime {
       ...(item.title === undefined ? {} : { title: item.title }),
       sourceRef,
       snapshotIds: [capture.snapshot.snapshotId],
-      anchors: [],
+      anchors: [{ snapshotId: capture.snapshot.snapshotId, kind: 'record', value: 'field:item' }],
       provenance: {
         plugin: 'dsh-zotero-bridge',
         version: VERSION,
