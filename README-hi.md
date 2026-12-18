@@ -6,7 +6,7 @@
 
 # dsh-zotero-bridge
 
-वर्तमान संस्करण `0.1.11`।
+वर्तमान संस्करण `0.1.12`।
 
 **अपनी स्थानीय Zotero लाइब्रेरी पढ़ें — और आइटम को एविडेंस के रूप में दर्ज करें। उसमें कभी न लिखें।**
 
@@ -14,7 +14,7 @@
 
 होस्ट अनुकूलता: DeepSeek Harness `dsh-v0.2.2-rc.4` (2026-11-18 को सत्यापित)।
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -98,7 +98,7 @@ Run zotero_status.
 |---|---|
 | Zotero | 7+ (Local API ऑप्ट-इन); sqlite फ़ॉलबैक Zotero 6/7 स्कीमा पढ़ता है |
 | Node | `^22.19.0 \|\| >=24.9.0` (sqlite `node:sqlite` इस्तेमाल करता है) |
-| DeepSeek Harness | `dsh-v0.3.0-rc.1` (2026-12-12 को सत्यापित); `engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; DSH peer श्रेणियाँ `package.json` में हैं। |
+| DeepSeek Harness | `dsh-v0.3.0-rc.4` (2026-12-18 को सत्यापित); `engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; DSH peer श्रेणियाँ `package.json` में हैं। |
 | Peers | `@perrylink/dsh-research-core ^0.1.0`, `@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.3`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.3` |
 | रनटाइम निर्भरताएँ | **शून्य** |
 
