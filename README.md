@@ -6,7 +6,7 @@
 
 # dsh-zotero-bridge
 
-Current version `0.1.13`.
+Current version `0.1.14`.
 
 **Read a local Zotero library — and register the item as evidence. Never write to it.**
 
