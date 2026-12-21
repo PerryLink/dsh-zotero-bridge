@@ -3,7 +3,7 @@
 # There is no write path in this plugin. The Local API URL must be loopback;
 # the sqlite fallback reads a temporary copy, never the live database.
 - insert:
-    - id: dsh-zotero-bridge
+    - id: perrylink-zotero-bridge
       name: dsh-zotero-bridge
       config:
         enabled: true
