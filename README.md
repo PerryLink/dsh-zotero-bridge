@@ -6,7 +6,7 @@
 
 # dsh-zotero-bridge
 
-Current version `0.1.14`.
+Current version `0.1.15`.
 
 **Read a local Zotero library — and register the item as evidence. Never write to it.**
 
@@ -104,7 +104,7 @@ If it reports `unavailable`, start Zotero and enable the Local API, or set
 | Zotero | 7+ (Local API opt-in); sqlite fallback reads Zotero 6/7 schema |
 | Node | `^22.19.0 \|\| >=24.9.0` (sqlite uses `node:sqlite`) |
 | DeepSeek Harness | `dsh-v0.3.0-rc.4` (verified 2026-12-18); `engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; DSH peer package ranges are in `package.json`. |
-| Peers | `@perrylink/dsh-research-core ^0.1.0`, `@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.3`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.3` |
+| Peers | `dsh-research-core ^0.1.0`, `@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.3`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.3` |
 | Runtime dependencies | **zero** |
 
 ## Development

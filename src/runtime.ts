@@ -12,7 +12,7 @@ import type {
   Evidence,
   Snapshot,
   SourceRef,
-} from '@perrylink/dsh-research-core'
+} from 'dsh-research-core'
 import type { ResolvedConfig } from './config.ts'
 import { LocalApiClient, ZoteroError, type ZoteroItem } from './local-api.ts'
 import { findDatabase, readSqliteItems } from './sqlite.ts'
