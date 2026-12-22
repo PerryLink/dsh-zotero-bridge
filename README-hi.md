@@ -1,235 +1,115 @@
-<div align="center">
-
-<img src="https://raw.githubusercontent.com/PerryLink/dsh-zotero-bridge/main/docs/assets/dsh-zotero-bridge-tool-card-2026-12-13.png" width="100%" alt="dsh-zotero-bridge का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में zotero_item कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और आइटम पठन (zotero_item (local-api): A study of things [ABCD1234], लेखक Doe, Jane; Consortium, attachments: 1; उसी टर्न में वास्तविक zotero_status / zotero_search / zotero_to_rep भी, सभी केवल-पढ़ने)">
-
-<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>zotero_item</code> टूल-परिणाम का Web UI रेंडर — इनपुट में Zotero आइटम key और आउटपुट में टूल द्वारा वास्तविक रूप से पढ़ा गया आइटम (A study of things [ABCD1234], लेखक Doe, Jane; Consortium, attachments: 1); उसी टर्न में zotero_status / zotero_search / zotero_to_rep भी, सभी केवल-पढ़ने। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
-
 # dsh-zotero-bridge
 
-वर्तमान संस्करण `0.1.15`।
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.9.0-brightgreen.svg)]() [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
-**अपनी स्थानीय Zotero लाइब्रेरी पढ़ें — और आइटम को एविडेंस के रूप में दर्ज करें। उसमें कभी न लिखें।**
+[English](README.md) | [简体中文](README-zh.md) | [Español](README-es.md) | [Português](README-pt.md) | हिन्दी
 
-*पहले Local API, फिर `zotero.sqlite` की अस्थायी प्रति, और हर चुने गए पेपर के लिए एक REP एविडेंस आइटम। कोई सिंक नहीं, कोई राइट नहीं, कोई क्लाउड नहीं, कोई PDF डाउनलोड नहीं।*
+**Local API या अस्थायी SQLite कॉपी के माध्यम से स्थानीय Zotero लाइब्रेरी को सुरक्षित रूप से पढ़ें और चयनित आइटम को REP साक्ष्य के रूप में पंजीकृत करें — सख्ती से केवल-पठन।**
 
-होस्ट अनुकूलता: DeepSeek Harness `dsh-v0.2.2-rc.4` (2026-11-18 को सत्यापित)।
+![dsh-zotero-bridge tool-result card in DeepSeek Harness Web UI](docs/assets/dsh-zotero-bridge-tool-card-2026-12-13.png)
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
+<!-- automd:compat -->
+DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `^22.19.0 || >=24.9.0` · Apache-2.0 · शून्य रनटाइम निर्भरताएँ
+<!-- /automd:compat -->
 
-[English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+<!-- automd:npm-downloads -->
+> npm कुल डाउनलोड: **2,777** (2026-11-10 से 2026-12-21, [आधिकारिक API](https://api.npmjs.org/downloads/point/2026-11-10:2026-12-21/dsh-zotero-bridge); npm आधिकारिक गणना, CI/मिरर/बॉट सहित)
+<!-- /automd:npm-downloads -->
 
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.9.0-brightgreen.svg)]()
-[![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
+## अवलोकन
 
-</div>
+`dsh-zotero-bridge` बिना किसी लेखन पथ के DeepSeek Harness को आपकी स्थानीय Zotero डेस्कटॉप लाइब्रेरी से जोड़ता है। यह पहले Zotero के लूपबैक Local API (`http://127.0.0.1:23119/api/users/0/...`) से पूछताछ करता है, और अनुपलब्ध होने पर `zotero.sqlite` को एक अस्थायी डायरेक्टरी में कॉपी करके `node:sqlite` के माध्यम से केवल-पठन क्वेरी चलाता है (तुरंत बाद में अस्थायी कॉपी हटा देता है), तथा किसी भी चयनित Zotero आइटम को मानकीकृत REP साक्ष्य रिकॉर्ड में बदलते हुए स्थानीय अटैचमेंट पथ `dsh-doc-anchor` को सौंपता है।
 
----
+## त्वरित शुरुआत
 
-README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-zotero-bridge-tool-card-2026-12-13.png`: रिपॉज़िटरी के वास्तविक इनपुट (शामिल टेस्ट fixtures / दस्तावेज़) पर टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md); इस बैच के spec / fixture / facts / एसेर्शन `00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-u/` में संग्रहीत हैं)। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
+`dsh-research-core` के साथ प्लगइन इंस्टॉल करें:
 
-## यह केवल-पठन क्यों है
+```bash
+dsh plugin --profile <name> add dsh-research-core dsh-zotero-bridge
+```
 
-आपकी Zotero लाइब्रेरी सालों के काम की एकमात्र प्रति है। एक ग़लत राइट `zotero.sqlite` को ख़राब कर सकता है या डेस्कटॉप क्लाइंट को बेमेल कर सकता है। इसलिए इस प्लगइन में **लिखने का कोई रास्ता नहीं है**: यह केवल Local API पर `GET` और डेटाबेस की एक अस्थायी प्रति पर `SELECT` करता है।
+अपने DeepSeek Harness कॉन्फ़िगरेशन में इसे सक्षम करें:
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-zotero-bridge/main/docs/assets/dsh-zotero-bridge-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-zotero-bridge/main/docs/assets/dsh-zotero-bridge-flow-v5-light.svg" width="100%" alt="dsh-zotero-bridge संरचना: 127.0.0.1:23119 पर Local API जाँचता है, फिर zotero.sqlite की अस्थायी प्रति, और अगर दोनों न हों तो ठोस कदमों के साथ unavailable; GET /api/users/0/items या SELECT FROM items से पढ़ता है, ZoteroItem में सामान्यीकृत करता है, और अटैचमेंट डाउनलोड किए बिना एक REP एविडेंस आइटम या items/<key>.json दर्ज करता है; आरेख के लेबल असली टूल, एंडपॉइंट और फ़ील्ड नाम हैं">
-</picture>
+```yaml
+plugins:
+  "dsh-zotero-bridge":
+    enabled: true
+    root: ".zotero-bridge"
+    localApiUrl: "http://127.0.0.1:23119"
+    maxResults: 25
+```
 
-*संरचना: जाँच → पढ़ना → दर्ज करना; सामान्यीकृत `ZoteroItem` और उसकी स्थायीता (`rep` / `file` / `none`) दो आउटपुट हैं, और कोई तीसरा रास्ता नहीं है जिससे लाइब्रेरी में लिखा जाए। आरेख के अंदर के टोकन लेबल असली टूल, एंडपॉइंट और फ़ील्ड नाम हैं, इसलिए एक ही चित्र पाँचों भाषाओं के लिए काम करता है।*
+`zotero_status` से कनेक्टिविटी जाँचें, `zotero_search` से पेपर खोजें, `zotero_item` के माध्यम से पूर्ण मेटाडेटा और अटैचमेंट पथ देखें, और `zotero_to_rep` का उपयोग करके किसी आइटम को REP साक्ष्य के रूप में पंजीकृत करें।
 
-## मोड
+## मुख्य क्षमताएँ
 
-| मोड | कब | क्या होता है |
+- **स्वचालित मोड पहचान (`zotero_status`)**: ठोस सेटअप चरणों के साथ रिपोर्ट करता है कि ब्रिज `local-api` मोड, `sqlite` स्नैपशॉट मोड, या `unavailable` मोड में चल रहा है।
+- **सख्ती से केवल-पठन खोज और निरीक्षण (`zotero_search`, `zotero_item`)**: शीर्षक, रचनाकार और पहचानकर्ता खोजता है (`maxResults`, 1–100 द्वारा सीमित) तथा पूर्ण ग्रंथसूची मेटाडेटा और स्थानीय अटैचमेंट पथ प्राप्त करता है।
+- **REP साक्ष्य पंजीकरण (`zotero_to_rep`)**: डाउनस्ट्रीम दावा ऑडिटिंग और उद्धरण सत्यापन के लिए Zotero आइटम को एक ट्रेसेबल REP साक्ष्य ऑब्जेक्ट में बदलता है।
+- **शून्य-लेखन डेटाबेस सुरक्षा**: कभी भी `zotero.sqlite` को संशोधित नहीं करता, कभी Zotero सिंक ट्रिगर नहीं करता, और कभी रिमोट PDF डाउनलोड नहीं करता।
+
+## यह कैसे काम करता है
+
+![dsh-zotero-bridge read-only Local API and temporary SQLite workflow](docs/assets/dsh-zotero-bridge-flow-v5-light.svg)
+
+जब कोई टूल चलता है, तो ब्रिज पहले `localApiUrl` (डिफ़ॉल्ट `http://127.0.0.1:23119`) पर केवल-लूपबैक `GET` अनुरोध भेजता है। यदि Zotero डेस्कटॉप Local API ऑफ़लाइन है, तो यह `dataDir` (या स्वतः पहचानी गई Zotero प्रोफ़ाइल डायरेक्टरी) में `zotero.sqlite` खोजता है, डेटाबेस को एक अस्थायी डायरेक्टरी में कॉपी करता है, Node के अंतर्निहित `node:sqlite` से उसे पढ़ता है, और अस्थायी कॉपी हटा देता है ताकि लाइव Zotero डेटाबेस कभी लॉक या संशोधित न हो।
+
+## कमांड, टूल और UI
+
+| टूल | उद्देश्य | मुख्य आउटपुट |
 |---|---|---|
-| `local-api` | Zotero चल रहा है और **सेटिंग्स → एडवांस्ड → “इस कंप्यूटर के अन्य एप्लिकेशन को Zotero से संवाद करने दें”** चालू है | `http://127.0.0.1:23119/api/users/0/...` पढ़ता है (केवल लूपबैक) |
-| `sqlite` | Local API उपलब्ध नहीं है और `zotero.sqlite` मौजूद है | डेटाबेस को अस्थायी डायरेक्टरी में कॉपी करता है, कॉपी को केवल-पठन खोलता है, आइटम निकालता है और कॉपी हटा देता है |
-| `unavailable` | दोनों में से कोई नहीं | खाली परिणाम के बजाय ठोस कदम लौटाता है |
-
-## टूल
-
-| टूल | काम |
-|---|---|
-| `zotero_status` | API जाँचता है, डेटाबेस ढूँढता है, सक्रिय मोड और केवल-पठन नीति बताता है |
-| `zotero_search` | लाइब्रेरी में खोजता है; शीर्षक, लेखक, वर्ष, DOI, सारांश, टैग, संग्रह और अटैचमेंट मेटाडेटा लौटाता है |
-| `zotero_item` | key से एक आइटम पढ़ता है, उसके अटैचमेंट चाइल्ड सहित |
-| `zotero_to_rep` | आइटम को अपरिवर्तनीय JSON स्नैपशॉट + REP एविडेंस के रूप में कैप्चर करता है (या `<root>/items/<key>.json`) |
-
-`zotero_to_rep` PDF **नहीं** डाउनलोड करता। जब आपको पेज-स्तरीय एंकर चाहिए, तो अटैचमेंट पथ पर `doc_anchor` चलाएँ — ब्रिज पथ को मेटाडेटा में रखता है ताकि दोनों प्लगइन मिल सकें।
-
-## इंस्टॉल
-
-```sh
-dsh plugin --profile <name> add dsh-zotero-bridge
-dsh --profile <name> --dump-config | grep dsh-zotero-bridge
-```
-
-फिर:
-
-```text
-Run zotero_status.
-```
-
-अगर यह `unavailable` बताए, तो Zotero शुरू करें और Local API चालू करें, या `dataDir` को उस डायरेक्टरी पर सेट करें जिसमें `zotero.sqlite` है।
+| `zotero_status` | सक्रिय एक्सेस मोड (`local-api`, `sqlite`, या `unavailable`) पहचानें | सक्रिय मोड, हल किया गया एंडपॉइंट/पथ, व्यावहारिक सेटअप मार्गदर्शन |
+| `zotero_search` | क्वेरी द्वारा स्थानीय Zotero आइटम खोजें | मेल खाने वाली आइटम कुंजियाँ, शीर्षक, रचनाकार, वर्ष (`maxResults` तक) |
+| `zotero_item` | किसी आइटम कुंजी के लिए पूर्ण मेटाडेटा और स्थानीय अटैचमेंट पथ प्राप्त करें | रचनाकार, पहचानकर्ता, सार/फ़ील्ड, अटैचमेंट पथ |
+| `zotero_to_rep` | चयनित Zotero आइटम को REP साक्ष्य रिकॉर्ड के रूप में पंजीकृत करें | `.zotero-bridge` के अंतर्गत सहेजा गया मानकीकृत REP साक्ष्य आइटम |
 
 ## कॉन्फ़िगरेशन
 
-| कुंजी | डिफ़ॉल्ट | अर्थ |
-|---|---|---|
-| `enabled` | `true` | `false` कुछ भी माउंट नहीं करता |
-| `root` | `.zotero-bridge` | आइटम रिकॉर्ड के लिए फ़ॉलबैक रूट |
-| `localApiUrl` | `http://127.0.0.1:23119` | केवल लूपबैक; कोई अन्य होस्ट वैलिडेशन में विफल होता है |
-| `dataDir` | स्वतः पहचान | Zotero डेटा डायरेक्टरी (या `zotero.sqlite` फ़ाइल) |
-| `timeoutMs` | `10000` | प्रति-अनुरोध समय-सीमा |
-| `maxResults` | `25` | खोज की सीमा (1–100) |
+कॉन्फ़िगर करने योग्य विकल्पों में `enabled` (`true`), `root` (`.zotero-bridge`), `localApiUrl` (`http://127.0.0.1:23119`), `dataDir` (छोड़ने पर स्वतः पहचाना जाता है), `timeoutMs` (`10000`), और `maxResults` (`25`, सीमा `1–100`) शामिल हैं। पूर्ण स्कीमा के लिए [docs/configuration.md](docs/configuration.md) देखें।
 
-## यह क्या नहीं करता
+## सुरक्षा सीमाएँ, अनुमतियाँ और ज्ञात सीमाएँ
 
-- **कोई राइट नहीं।** न बनाना/बदलना/हटाना, न नोट्स, न टैग, न संग्रह, न ट्रैश।
-- **कोई सिंक नहीं।** यह कभी `api.zotero.org` से बात नहीं करता।
-- **PDF डाउनलोड या पार्सिंग नहीं।** केवल अटैचमेंट मेटाडेटा; टेक्स्ट के लिए `dsh-doc-anchor` इस्तेमाल करें।
-- **Web API कुंजियाँ नहीं।** Local API को खाता या कुंजी नहीं चाहिए।
-- **चुपचाप फ़ॉलबैक नहीं।** अगर दोनों मोड विफल हों, तो टूल कदमों के साथ `unavailable` बताता है।
+- **सख्ती से केवल-पठन**: Zotero के लिए कोई लेखन पथ नहीं है; केवल लूपबैक `GET` अनुरोध या `zotero.sqlite` की अस्थायी कॉपी पर `SELECT` क्वेरी करता है।
+- **केवल-लूपबैक नेटवर्क**: `localApiUrl` स्थानीय लूपबैक एक्सेस तक सीमित है; किसी बाहरी क्लाउड API या Zotero वेब सिंक एंडपॉइंट से संपर्क नहीं किया जाता।
+- **कोई PDF डाउनलोड नहीं**: कभी रिमोट फ़ाइलें नहीं लाता; स्थानीय अटैचमेंट पथ लौटाए जाते हैं ताकि `dsh-doc-anchor` उन्हें स्थानीय रूप से इंडेक्स और एंकर कर सके।
+- **अस्थायी कॉपी सफ़ाई**: `sqlite` मोड पर जाने पर, क्वेरी के तुरंत बाद अस्थायी डेटाबेस कॉपी हटा दी जाती है।
 
-## अनुकूलता
+## संगतता
 
-| | |
-|---|---|
-| Zotero | 7+ (Local API ऑप्ट-इन); sqlite फ़ॉलबैक Zotero 6/7 स्कीमा पढ़ता है |
-| Node | `^22.19.0 \|\| >=24.9.0` (sqlite `node:sqlite` इस्तेमाल करता है) |
-| DeepSeek Harness | `dsh-v0.3.0-rc.4` (2026-12-18 को सत्यापित); `engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; DSH peer श्रेणियाँ `package.json` में हैं। |
-| Peers | `dsh-research-core ^0.1.0`, `@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.3`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.3` |
-| रनटाइम निर्भरताएँ | **शून्य** |
+- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.4.0-0`
+- **Node.js**: `^22.19.0 || >=24.9.0` (फ़ॉलबैक मोड के लिए अंतर्निहित `node:sqlite`)
+- **Peer निर्भरताएँ**: `dsh-research-core ^0.1.0`, `@deepseek-ai/cordis`, `@deepseek-ai/schemastery`
+- **रनटाइम निर्भरताएँ**: कोई नहीं (शून्य निर्भरताएँ)
 
-## डेवलपमेंट
+## एक्सटेंशन और उन्नत उपयोग
 
-![dsh-zotero-bridge गेट: pnpm run check:lockfile, pnpm test और pnpm verify:package का इलस्ट्रेटिव मॉकअप — स्क्रिप्टेड Local API और sqlite की अस्थायी प्रति पर 5 टेस्ट फ़ाइलें और 16 टेस्ट, पैकेज सतह केवल-पठन और रनटाइम निर्भरताएँ शून्य](https://raw.githubusercontent.com/PerryLink/dsh-zotero-bridge/main/docs/assets/dsh-zotero-bridge-demo.gif)
+- **`dsh-doc-anchor` के साथ जोड़ें**: पृष्ठ/स्पैन एंकरिंग के लिए `zotero_item` द्वारा लौटाए गए स्थानीय PDF अटैचमेंट पथ सीधे `dsh-doc-anchor` को पास करें।
+- **`dsh-claim-verify` और `dsh-sr-ledger` के साथ जोड़ें**: दावा ऑडिट और व्यवस्थित समीक्षाओं में सत्यापित ग्रंथसूची साक्ष्य देने के लिए `zotero_to_rep` के माध्यम से Zotero प्रविष्टियाँ पंजीकृत करें।
 
-*एनिमेटेड: 2026-11-21 को `pnpm run check:lockfile`, `pnpm test` और `pnpm verify:package` का असली आउटपुट (5 टेस्ट फ़ाइलें, 16 टेस्ट, स्क्रिप्टेड fetch + sqlite की अस्थायी प्रति — Zotero की ज़रूरत नहीं, नेटवर्क नहीं)। प्लगइन में CLI नहीं है, इसलिए उसके दस्तावेज़ी गेट ही वह रन हैं: lockfile अपना दो-दस्तावेज़ रूप बनाए रखता है, चारों टूल और sqlite फ़ॉलबैक अभ्यास में आते हैं, और पैकेज सतह केवल-पठन सत्यापित होती है।*
+## अक्सर पूछे जाने वाले प्रश्न
 
-```sh
+**क्या `dsh-zotero-bridge` मेरे लाइव `zotero.sqlite` डेटाबेस को ख़राब या लॉक कर सकता है?**
+नहीं। `local-api` मोड में यह केवल Zotero के Local API को केवल-पठन `GET` अनुरोध भेजता है; `sqlite` फ़ॉलबैक मोड में यह `zotero.sqlite` को अस्थायी डायरेक्टरी में कॉपी करता है, कॉपी से क्वेरी करता है और बाद में उसे हटा देता है।
+
+**क्या यह Zotero डेस्कटॉप बंद होने पर भी काम करता है?**
+हाँ। जब Local API अनुपलब्ध होता है, तो प्लगइन स्वतः आपकी Zotero डेटा डायरेक्टरी से `zotero.sqlite` की अस्थायी कॉपी पढ़ने पर स्विच हो जाता है।
+
+**क्या यह Zotero Cloud के साथ सिंक करता है या PDF डाउनलोड करता है?**
+नहीं। यह सख्ती से स्थानीय रूप से चलता है और कभी क्लाउड सिंक या रिमोट PDF डाउनलोड ट्रिगर नहीं करता।
+
+## इकोसिस्टम और इंटरऑपरेबिलिटी
+
+`dsh-zotero-bridge` स्थानीय Zotero लाइब्रेरी को `dsh-research-core`, `dsh-doc-anchor`, `dsh-claim-verify`, `dsh-sr-ledger`, और `dsh-research-report` से जोड़ता है। [docs/family.md](docs/family.md) में संपूर्ण PerryLink कैटलॉग ब्राउज़ करें।
+
+## विकास और लाइसेंस
+
+```bash
 pnpm install
-pnpm run check:lockfile
-pnpm typecheck
-pnpm test          # fixture DB + mock Local API; no Zotero required
-pnpm build
-pnpm verify:package
+pnpm test
+pnpm run build
 ```
 
-lockfile ठीक वैसे ही कमिट होता है जैसे `pnpm install --lockfile-only` उसे लिखता है (दो दस्तावेज़: पहले pnpm का अपना पैकेज-मैनेजर दस्तावेज़, फिर प्रोजेक्ट का), इसलिए स्थानीय इंस्टॉल उसे फिर से नहीं लिखता। `pnpm run check:lockfile` तब विफल होता है जब lockfile `package.json` से भटक जाए या वह रूप खो दे।
+[Apache-2.0](LICENSE) लाइसेंस के तहत लाइसेंस प्राप्त।
 
-sqlite टेस्ट अस्थायी डायरेक्टरी में Zotero-आकार का एक न्यूनतम डेटाबेस बनाता है; Local API टेस्ट स्क्रिप्टेड fetch इस्तेमाल करता है। असली लाइब्रेरी के साथ स्वीकृति मैन्युअल है: Zotero वाली मशीन पर `zotero_status` चलाएँ।
-
-## लाइसेंस
-
-Apache-2.0। देखें [LICENSE](LICENSE)।
-
-## परिवार और आभार
-
-<details>
-<summary>सभी प्लगइन खोलें</summary>
-
-| प्लगइन | स्थिति |
-|---|---|
-| **[dsh-aqua-input-check](https://github.com/PerryLink/dsh-aqua-input-check)** |  |
-| **[dsh-archive-check](https://github.com/PerryLink/dsh-archive-check)** |  |
-| **[dsh-auto-review](https://github.com/PerryLink/dsh-auto-review)** |  |
-| **[dsh-autotier](https://github.com/PerryLink/dsh-autotier)** | 🧊 फ़्रोज़न — रिपॉज़िटरी README देखें |
-| **[dsh-background-agents](https://github.com/PerryLink/dsh-background-agents)** | 🚫 सेवानिवृत्त — रिपॉज़िटरी README देखें |
-| **[dsh-bid-ca-precheck](https://github.com/PerryLink/dsh-bid-ca-precheck)** |  |
-| **[dsh-bid-qual-check](https://github.com/PerryLink/dsh-bid-qual-check)** |  |
-| **[dsh-budget](https://github.com/PerryLink/dsh-budget)** | 🧊 फ़्रोज़न — रिपॉज़िटरी README देखें |
-| **[dsh-cert-mcp](https://github.com/PerryLink/dsh-cert-mcp)** | 🧊 फ़्रोज़न — रिपॉज़िटरी README देखें |
-| **[dsh-check-pack](https://github.com/PerryLink/dsh-check-pack)** |  |
-| **[dsh-checkpoint-rewind](https://github.com/PerryLink/dsh-checkpoint-rewind)** |  |
-| **[dsh-claude-move](https://github.com/PerryLink/dsh-claude-move)** | 🧊 फ़्रोज़न — रिपॉज़िटरी README देखें |
-| **[dsh-click](https://github.com/PerryLink/dsh-click)** |  |
-| **[dsh-clinic](https://github.com/PerryLink/dsh-clinic)** |  |
-| **[dsh-codemod](https://github.com/PerryLink/dsh-codemod)** |  |
-| **[dsh-community-bench](https://github.com/PerryLink/dsh-community-bench)** | 🧊 फ़्रोज़न — रिपॉज़िटरी README देखें |
-| **[dsh-composer-history](https://github.com/PerryLink/dsh-composer-history)** |  |
-| **[dsh-contract-stance](https://github.com/PerryLink/dsh-contract-stance)** |  |
-| **[dsh-customs-doc-check](https://github.com/PerryLink/dsh-customs-doc-check)** |  |
-| **[dsh-data-quality](https://github.com/PerryLink/dsh-data-quality)** | 🧊 फ़्रोज़न — रेपो README देखें |
-| **[dsh-defend](https://github.com/PerryLink/dsh-defend)** | 🧊 फ़्रोज़न — रिपॉज़िटरी README देखें |
-| **[dsh-demurrage-ledger](https://github.com/PerryLink/dsh-demurrage-ledger)** |  |
-| **[dsh-dida](https://github.com/PerryLink/dsh-dida)** |  |
-| **[dsh-doublecheck](https://github.com/PerryLink/dsh-doublecheck)** |  |
-| **[dsh-draw](https://github.com/PerryLink/dsh-draw)** | 🧊 फ़्रोज़न — रिपॉज़िटरी README देखें |
-| **[dsh-drill-script-check](https://github.com/PerryLink/dsh-drill-script-check)** |  |
-| **[dsh-eia-guide-check](https://github.com/PerryLink/dsh-eia-guide-check)** |  |
-| **[dsh-emergency-plan](https://github.com/PerryLink/dsh-emergency-plan)** |  |
-| **[dsh-essay-rubric-check](https://github.com/PerryLink/dsh-essay-rubric-check)** |  |
-| **[dsh-evidence-check](https://github.com/PerryLink/dsh-evidence-check)** |  |
-| **[dsh-export-ctl-check](https://github.com/PerryLink/dsh-export-ctl-check)** |  |
-| **[dsh-fast](https://github.com/PerryLink/dsh-fast)** |  |
-| **[dsh-fmea-table-check](https://github.com/PerryLink/dsh-fmea-table-check)** |  |
-| **[dsh-forecast-penalty](https://github.com/PerryLink/dsh-forecast-penalty)** |  |
-| **[dsh-fund-research](https://github.com/PerryLink/dsh-fund-research)** |  |
-| **[dsh-github-bot](https://github.com/PerryLink/dsh-github-bot)** |  |
-| **[dsh-gongwen-flow-check](https://github.com/PerryLink/dsh-gongwen-flow-check)** |  |
-| **[dsh-gongwen-word-check](https://github.com/PerryLink/dsh-gongwen-word-check)** |  |
-| **[dsh-guard-plan-qc](https://github.com/PerryLink/dsh-guard-plan-qc)** |  |
-| **[dsh-hazchem-check](https://github.com/PerryLink/dsh-hazchem-check)** |  |
-| **[dsh-hazplan-check](https://github.com/PerryLink/dsh-hazplan-check)** |  |
-| **[dsh-hidden-risk-map](https://github.com/PerryLink/dsh-hidden-risk-map)** |  |
-| **[dsh-hs-classify](https://github.com/PerryLink/dsh-hs-classify)** |  |
-| **[dsh-icd-rule-check](https://github.com/PerryLink/dsh-icd-rule-check)** |  |
-| **[dsh-industry-research](https://github.com/PerryLink/dsh-industry-research)** |  |
-| **[dsh-lawcite-adapter](https://github.com/PerryLink/dsh-lawcite-adapter)** |  |
-| **[dsh-laya](https://github.com/PerryLink/dsh-laya)** |  |
-| **[dsh-lc-doc-check](https://github.com/PerryLink/dsh-lc-doc-check)** |  |
-| **[dsh-learning-gap-check](https://github.com/PerryLink/dsh-learning-gap-check)** |  |
-| **[dsh-library](https://github.com/PerryLink/dsh-library)** |  |
-| **[dsh-local-ai](https://github.com/PerryLink/dsh-local-ai)** |  |
-| **[dsh-lsp-actions](https://github.com/PerryLink/dsh-lsp-actions)** |  |
-| **[dsh-mask](https://github.com/PerryLink/dsh-mask)** |  |
-| **[dsh-mcp-panel](https://github.com/PerryLink/dsh-mcp-panel)** |  |
-| **[dsh-medrec-qc](https://github.com/PerryLink/dsh-medrec-qc)** |  |
-| **[dsh-memento](https://github.com/PerryLink/dsh-memento)** | 🧊 फ़्रोज़न — रेपो README देखें |
-| **[dsh-nsfc-form-check](https://github.com/PerryLink/dsh-nsfc-form-check)** |  |
-| **[dsh-nurse-record-check](https://github.com/PerryLink/dsh-nurse-record-check)** |  |
-| **[dsh-observe](https://github.com/PerryLink/dsh-observe)** |  |
-| **[dsh-origin-rvc-check](https://github.com/PerryLink/dsh-origin-rvc-check)** |  |
-| **[dsh-ota-review-check](https://github.com/PerryLink/dsh-ota-review-check)** |  |
-| **[dsh-output-styles](https://github.com/PerryLink/dsh-output-styles)** |  |
-| **[dsh-paper-doc-adapter](https://github.com/PerryLink/dsh-paper-doc-adapter)** |  |
-| **[dsh-param-repair](https://github.com/PerryLink/dsh-param-repair)** |  |
-| **[dsh-permission-rules](https://github.com/PerryLink/dsh-permission-rules)** |  |
-| **[dsh-permit-report-check](https://github.com/PerryLink/dsh-permit-report-check)** |  |
-| **[dsh-phocinae](https://github.com/PerryLink/dsh-phocinae)** |  |
-| **[dsh-phone-inbox](https://github.com/PerryLink/dsh-phone-inbox)** |  |
-| **[dsh-pipeline-check](https://github.com/PerryLink/dsh-pipeline-check)** |  |
-| **[dsh-pleading-draft](https://github.com/PerryLink/dsh-pleading-draft)** |  |
-| **[dsh-policy-brief-draft](https://github.com/PerryLink/dsh-policy-brief-draft)** |  |
-| **[dsh-power-loss-split](https://github.com/PerryLink/dsh-power-loss-split)** |  |
-| **[dsh-power-ticket-check](https://github.com/PerryLink/dsh-power-ticket-check)** |  |
-| **[dsh-ppap-check](https://github.com/PerryLink/dsh-ppap-check)** |  |
-| **[dsh-primer](https://github.com/PerryLink/dsh-primer)** |  |
-| **[dsh-protest-deadline](https://github.com/PerryLink/dsh-protest-deadline)** |  |
-| **[dsh-railway-window](https://github.com/PerryLink/dsh-railway-window)** |  |
-| **[dsh-reach](https://github.com/PerryLink/dsh-reach)** | 🧊 फ़्रोज़न — रिपॉज़िटरी README देखें |
-| **[dsh-repair-order-qc](https://github.com/PerryLink/dsh-repair-order-qc)** |  |
-| **[dsh-research-report](https://github.com/PerryLink/dsh-research-report)** |  |
-| **[dsh-review-reply-check](https://github.com/PerryLink/dsh-review-reply-check)** |  |
-| **[dsh-rulefile-check](https://github.com/PerryLink/dsh-rulefile-check)** |  |
-| **[dsh-safety-brief-check](https://github.com/PerryLink/dsh-safety-brief-check)** |  |
-| **[dsh-scaffold](https://github.com/PerryLink/dsh-scaffold)** |  |
-| **[dsh-score](https://github.com/PerryLink/dsh-score)** | 🧊 फ़्रोज़न — रेपो README देखें |
-| **[dsh-security-pack](https://github.com/PerryLink/dsh-security-pack)** |  |
-| **[dsh-session-pin](https://github.com/PerryLink/dsh-session-pin)** | 🚫 सेवानिवृत्त — रिपॉज़िटरी README देखें |
-| **[dsh-session-sync](https://github.com/PerryLink/dsh-session-sync)** |  |
-| **[dsh-site-log-check](https://github.com/PerryLink/dsh-site-log-check)** |  |
-| **[dsh-soe-decision-check](https://github.com/PerryLink/dsh-soe-decision-check)** |  |
-| **[dsh-soilwater-check](https://github.com/PerryLink/dsh-soilwater-check)** |  |
-| **[dsh-sop-sync-check](https://github.com/PerryLink/dsh-sop-sync-check)** |  |
-| **[dsh-spc-gbt-adapter](https://github.com/PerryLink/dsh-spc-gbt-adapter)** |  |
-| **[dsh-talk](https://github.com/PerryLink/dsh-talk)** |  |
-| **[dsh-team-rooms](https://github.com/PerryLink/dsh-team-rooms)** | 🚫 सेवानिवृत्त — रिपॉज़िटरी README देखें |
-| **[dsh-tender-extract](https://github.com/PerryLink/dsh-tender-extract)** |  |
-| **[dsh-tender-matrix](https://github.com/PerryLink/dsh-tender-matrix)** |  |
-| **[dsh-test-drive](https://github.com/PerryLink/dsh-test-drive)** |  |
-| **[dsh-warranty-calc](https://github.com/PerryLink/dsh-warranty-calc)** |  |
-
-</details>
+<!-- automd:footer -->
+<!-- /automd:footer -->

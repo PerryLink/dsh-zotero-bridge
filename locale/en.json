@@ -1,6 +1,7 @@
 {
   "meta": {
-    "title": "Zotero Bridge",
-    "description": "Read-only Zotero bridge for DeepSeek Harness: query a running Zotero through the Local API or a copied sqlite library, and turn selected items into REP records — it never writes to Zotero."
+    "title": "Zotero Read-Only Bridge",
+    "description": "Read-only local Zotero bridge for DeepSeek Harness: searches and reads a local Zotero library via the loopback Local API or a temporary copy of zotero.sqlite, and registers items as REP evidence.",
+    "detail": "Provides four strictly read-only tools (zotero_status, zotero_search, zotero_item, zotero_to_rep) to inspect titles, creators, DOIs, tags, and attachment metadata while handing off attachment paths to dsh-doc-anchor."
   }
 }

@@ -1,6 +1,7 @@
 {
   "meta": {
-    "title": "Zotero 桥",
-    "description": "只读 Zotero 桥：通过 Local API 或 sqlite 库副本检索 Zotero 条目，把选中条目转成 REP 记录；从不写 Zotero。"
+    "title": "Zotero 本地只读桥接",
+    "description": "面向 DeepSeek Harness 的 Zotero 本地只读桥接插件：通过本地回环 Local API 或临时副本 zotero.sqlite 检索与读取文献，并将条目注册为不可变 REP 证据。",
+    "detail": "提供 zotero_status、zotero_search、zotero_item 与 zotero_to_rep 四个严格只读工具，支持检索标题、作者、DOI、标签与附件元数据，并与 dsh-doc-anchor 衔接完成原文页码锚定。"
   }
 }
