@@ -9,7 +9,7 @@
 ![dsh-zotero-bridge 在 DeepSeek Harness Web UI 中的工具结果卡片](docs/assets/dsh-zotero-bridge-tool-card-2026-12-13.png)
 
 <!-- automd:compat -->
-DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `^22.19.0 || >=24.9.0` · Apache-2.0 · 零运行时依赖
+DSH `>=0.3.0-rc.4 <0.5.0-0` · Node `^22.19.0 || >=24.9.0` · Apache-2.0 · 零运行时依赖
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -76,7 +76,7 @@ plugins:
 
 ## 兼容性
 
-- **DeepSeek Harness**：`>=0.3.0-rc.4 <0.4.0-0`
+- **DeepSeek Harness**：`>=0.3.0-rc.4 <0.5.0-0`
 - **Node.js**：`^22.19.0 || >=24.9.0`（回退模式使用内置 `node:sqlite`）
 - **对等依赖**：`dsh-research-core ^0.1.0`、`@deepseek-ai/cordis`、`@deepseek-ai/schemastery`
 - **运行时依赖**：无（零依赖）

@@ -9,7 +9,7 @@
 ![dsh-zotero-bridge tool-result card in DeepSeek Harness Web UI](docs/assets/dsh-zotero-bridge-tool-card-2026-12-13.png)
 
 <!-- automd:compat -->
-DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `^22.19.0 || >=24.9.0` · Apache-2.0 · Cero dependencias de ejecución
+DSH `>=0.3.0-rc.4 <0.5.0-0` · Node `^22.19.0 || >=24.9.0` · Apache-2.0 · Cero dependencias de ejecución
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -76,7 +76,7 @@ Las opciones configurables incluyen `enabled` (`true`), `root` (`.zotero-bridge`
 
 ## Compatibilidad
 
-- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.4.0-0`
+- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.5.0-0`
 - **Node.js**: `^22.19.0 || >=24.9.0` (`node:sqlite` integrado para el modo de respaldo)
 - **Dependencias peer**: `dsh-research-core ^0.1.0`, `@deepseek-ai/cordis`, `@deepseek-ai/schemastery`
 - **Dependencias de ejecución**: Ninguna (cero dependencias)
