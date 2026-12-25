@@ -84,6 +84,7 @@ async function withCopy<T>(dbPath: string, run: (db: import('node:sqlite').Datab
     const { DatabaseSync } = await import('node:sqlite')
     const db = new DatabaseSync(copy, { readOnly: true })
     try {
+      try { db.exec('PRAGMA busy_timeout = 5000') } catch {}
       return run(db)
     } finally {
       db.close()
