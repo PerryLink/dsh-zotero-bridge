@@ -1,6 +1,6 @@
 {
   "name": "dsh-zotero-bridge",
-  "version": "0.1.17",
+  "version": "0.1.18",
   "description": "Read-only local Zotero bridge for DeepSeek Harness: searches and reads a local Zotero library via the loopback Local API or a temporary copy of zotero.sqlite, and captures selected items as immutable REP evidence.",
   "author": "PerryLink contributors",
   "license": "Apache-2.0",
