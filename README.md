@@ -39,7 +39,7 @@ plugins:
     maxResults: 25
 ```
 
-Check connectivity with `zotero_status`, find papers with `zotero_search`, inspect full metadata and attachment paths via `zotero_item`, and register an item as REP evidence using `zotero_to_rep`.
+Try a first prompt in chat: `Run zotero_status to check my local Zotero connection, then use zotero_search to find papers on "transformer"`. Inspect full metadata and attachment paths via `zotero_item` and register an item as REP evidence using `zotero_to_rep`.
 
 ## Core Capabilities
 

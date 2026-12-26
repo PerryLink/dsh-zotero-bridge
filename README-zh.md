@@ -39,7 +39,7 @@ plugins:
     maxResults: 25
 ```
 
-使用 `zotero_status` 检查连接模式，使用 `zotero_search` 检索文献，使用 `zotero_item` 查看完整元数据与本地附件路径，使用 `zotero_to_rep` 将文献注册为 REP 证据。
+安装后在对话中直接试一句：`先运行 zotero_status 检查本地 Zotero 连接模式，再用 zotero_search 检索关键词“transformer”的文献`。随后可用 `zotero_item` 查看元数据与附件路径，用 `zotero_to_rep` 注册为 REP 证据。
 
 ## 核心能力
 
