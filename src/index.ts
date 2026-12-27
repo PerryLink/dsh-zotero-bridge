@@ -27,6 +27,7 @@ export const inject = ['tools']
 export { Config, resolveConfig, VERSION }
 export type { ConfigShape }
 export type { ResolvedConfig } from './config.ts'
+import { LocalApiClient } from './local-api.ts'
 export { LocalApiClient, ZoteroError } from './local-api.ts'
 export type { LocalApiOptions, ZoteroAttachment, ZoteroErrorCode, ZoteroItem } from './local-api.ts'
 export { defaultDataDirs, findDatabase, readSqliteItems } from './sqlite.ts'
@@ -47,7 +48,25 @@ export function apply(ctx: Context, config: ConfigShape): void {
     return
   }
   const service = ctx.get('researchEvidence') as EvidencePort | undefined
-  const runtime = new ZoteroBridgeRuntime({ config: resolved, ...(service === undefined ? {} : { service }) })
+  const fiberSignal = (ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal
+  const fiberAwareFetch: typeof fetch | undefined = fiberSignal
+    ? (input, init) => {
+        const mergedSignal = init?.signal
+          ? (typeof AbortSignal !== 'undefined' && typeof AbortSignal.any === 'function'
+              ? AbortSignal.any([init.signal, fiberSignal])
+              : fiberSignal)
+          : fiberSignal
+        return globalThis.fetch(input, { ...init, signal: mergedSignal })
+      }
+    : undefined
+  const client = fiberAwareFetch
+    ? new LocalApiClient({ baseUrl: resolved.localApiUrl, timeoutMs: resolved.timeoutMs, fetchImpl: fiberAwareFetch })
+    : undefined
+  const runtime = new ZoteroBridgeRuntime({
+    config: resolved,
+    ...(client === undefined ? {} : { client }),
+    ...(service === undefined ? {} : { service }),
+  })
   if (service === undefined) {
     logger.info(`ctx.researchEvidence is not mounted; zotero_to_rep falls back to files under ${resolved.root}`)
   }
