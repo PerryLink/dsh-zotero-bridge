@@ -61,6 +61,7 @@ export function makeZoteroStatusTool(runtime: ZoteroBridgeRuntime) {
         return [{ type: 'text', text: lines.join('\n') }]
       },
     },
+    isConcurrencySafe: () => true,
     async execute() {
       try {
         const status = await runtime.status()
@@ -107,6 +108,7 @@ export function makeZoteroSearchTool(runtime: ZoteroBridgeRuntime) {
         return [{ type: 'text', text: lines.join('\n') }]
       },
     },
+    isConcurrencySafe: () => true,
     async execute(input: unknown) {
       const args = (input ?? {}) as { query?: string; limit?: number; itemType?: string }
       if (typeof args.query !== 'string' || args.query.trim() === '') return failure('INVALID_INPUT', 'query must be a non-empty string')
@@ -152,6 +154,7 @@ export function makeZoteroItemTool(runtime: ZoteroBridgeRuntime) {
         return [{ type: 'text', text: lines.join('\n') }]
       },
     },
+    isConcurrencySafe: () => true,
     async execute(input: unknown) {
       const args = (input ?? {}) as { key?: string }
       if (typeof args.key !== 'string' || args.key.trim() === '') return failure('INVALID_INPUT', 'key must be a non-empty string')

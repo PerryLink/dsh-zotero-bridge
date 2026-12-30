@@ -161,9 +161,9 @@ export class ZoteroBridgeRuntime {
     }
     if (this.service === undefined) {
       const directory = path.join(this.config.root, 'items')
-      await mkdir(directory, { recursive: true })
+      await mkdir(directory, { recursive: true, mode: 0o700 })
       const file = path.join(directory, `${key.replace(/[^A-Za-z0-9_-]/gu, '_')}.json`)
-      await writeFile(file, bytes, 'utf8')
+      await writeFile(file, bytes, { encoding: 'utf8', mode: 0o600 })
       return { item, persistence: { mode: 'file', path: file }, warnings }
     }
     const sourceRef: SourceRef = {
